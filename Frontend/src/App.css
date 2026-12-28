@@ -1,0 +1,175 @@
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: .55rem;
+  border: 1px solid var(--silver);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: .4rem .8rem;
+  border-radius: .65rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  background: #244144;
+  color: #c9f8f0;
+}
+
+main {
+  padding: clamp(.85rem, 3vw, 2rem);
+  margin-block-start: 1.1rem;
+  border: 1px solid var(--silver);
+  border-radius: calc(var(--radius) + .2rem);
+  background: #101925;
+  box-shadow: var(--shadow);
+  text-align: start;
+}
+
+main > h1 {
+  margin-block-end: 1.15rem;
+  padding: clamp(.9rem, 3vw, 2.1rem);
+  border: 1px solid var(--silver);
+  border-inline-start: .25rem solid var(--accent);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 22px, #c8e4ff0b 22px 23px),
+    linear-gradient(110deg, #243850, #1c383c);
+}
+
+main > p { margin-block: .65rem; color: var(--muted); }
+main > p[role="status"] { white-space: pre-wrap; }
+[role="alert"] {
+  padding: .65rem .8rem;
+  border: 1px solid #ba7180;
+  border-radius: .6rem;
+  color: var(--danger);
+  background: #3b202b;
+}
+main > p[role="alert"] { color: var(--danger); }
+
+button, .action-link {
+  min-block-size: 2.75rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--silver);
+  border-radius: .65rem;
+  background: #253348;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.action-link { display: inline-flex; align-items: center; text-decoration: none; }
+button:not(:disabled):hover, .action-link:hover { background: #344862; }
+button[type="submit"], .action-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #102725;
+  font-weight: 700;
+}
+button[type="submit"]:not(:disabled):hover, .action-primary:hover { background: #c0f4ea; }
+button:disabled { opacity: .55; cursor: default; }
+button.action-danger { color: var(--danger); }
+
+.auth-form {
+  display: grid;
+  gap: .65rem;
+  inline-size: min(100%, 34rem);
+  margin: 1rem auto;
+  padding: clamp(.85rem, 3vw, 1.6rem);
+  background: var(--surface);
+  border: 1px solid var(--silver);
+  border-radius: var(--radius);
+}
+
+label { color: var(--text); font-weight: 600; }
+input, select, textarea {
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  border: 1px solid var(--silver);
+  border-radius: .6rem;
+  padding: .45rem .7rem;
+  color: var(--text);
+  background: var(--field);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+textarea { resize: vertical; }
+input[type="file"]::file-selector-button {
+  margin-inline-end: .65rem;
+  border: 0;
+  border-radius: .35rem;
+  padding: .2rem .45rem;
+  background: #344862;
+  color: var(--text);
+}
+
+.vacation-actions, .vacation-filter, .pagination, .vacation-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+.vacation-toolbar { margin-block: .6rem 1rem; }
+.pagination { justify-content: center; margin-block-start: 1.3rem; }
+
+.vacation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 1.1rem;
+}
+
+.vacation-card {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  padding: 1rem;
+  border: 1px solid var(--silver);
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, #202f42, var(--surface) 64%);
+  box-shadow: var(--shadow);
+}
+.vacation-card p { color: var(--muted); }
+.vacation-card .vacation-price { color: var(--accent); font-weight: 700; }
+.vacation-card > .vacation-actions { margin-block-start: auto; padding-block-start: .25rem; }
+
+.vacation-image {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--silver);
+  border-radius: .65rem;
+}
+
+.vacation-dates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .1rem .35rem;
+  font-variant-numeric: tabular-nums;
+}
+.vacation-dates time { white-space: nowrap; }
+
+.report-chart {
+  margin-block-start: 1rem;
+  padding: clamp(.6rem, 2vw, 1.25rem);
+  border: 1px solid var(--silver);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@media (max-width: 36rem) {
+  #root { inline-size: calc(100% - 1rem); }
+  .site-nav { gap: .2rem; }
+  .site-nav a { padding-inline: .55rem; }
+}

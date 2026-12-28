@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: vacation_system
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+      - mysql_data:/var/lib/mysql
+  backend:
+    build: ./Backend
+    env_file:
+      - ./Backend/.env
+    environment:
+      PORT: 3001
+      DB_HOST: mysql
+      DB_PORT: 3306
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mysql
+  frontend:
+    build: ./Frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      
+volumes:
+  mysql_data:

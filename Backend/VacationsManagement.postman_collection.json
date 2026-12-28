@@ -1,0 +1,671 @@
+{
+  "info": {
+    "name": "VacationsManagement",
+    "description": "אוסף בדיקות לפרויקט. ברירת המחדל היא Compose ב-localhost:8080. להרצה מול השרת ישירות אפשר להחליף baseUrl ל-http://localhost:3001. מלא את פרטי הבדיקה והאסימונים בעותק המקומי בלבד. חשבון מנהל נוצר לפי README. העלאה ועריכה עם תמונה דורשות בחירת JPG מקומי. השתמש בחופשת בדיקה לפעולות שמשנות נתונים.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "vacationId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "testVacationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "startDate",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "endDate",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "בדיקות הפעלה",
+      "item": [
+        {
+          "name": "שרת פעיל",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "חיבור למסד",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "תמונת חופשה",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/uploads/crete.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "הרשמה והתחברות",
+      "item": [
+        {
+          "name": "הרשמה",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "כניסת משתמש",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "העתק את token מהתשובה למשתנה userToken בעותק המקומי."
+          }
+        },
+        {
+          "name": "כניסת מנהל",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "העתק את token מהתשובה למשתנה adminToken בעותק המקומי."
+          }
+        },
+        {
+          "name": "פרופיל",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/auth/profile"
+          }
+        },
+        {
+          "name": "בדיקת הרשאת מנהל",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/auth/admin-check"
+          }
+        },
+        {
+          "name": "משתמש רגיל נחסם ממסלול מנהל",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/auth/admin-check",
+            "description": "צפוי 403."
+          }
+        }
+      ]
+    },
+    {
+      "name": "חופשות ולייקים",
+      "item": [
+        {
+          "name": "סינון all",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations?filter=all&page=1"
+          }
+        },
+        {
+          "name": "סינון liked",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations?filter=liked&page=1"
+          }
+        },
+        {
+          "name": "סינון active",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations?filter=active&page=1"
+          }
+        },
+        {
+          "name": "סינון future",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations?filter=future&page=1"
+          }
+        },
+        {
+          "name": "עמוד שני",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations?filter=all&page=2"
+          }
+        },
+        {
+          "name": "רשימה ללא אסימון",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/vacations",
+            "description": "צפוי 401."
+          }
+        },
+        {
+          "name": "סימון לייק",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/{{vacationId}}/like"
+          }
+        },
+        {
+          "name": "ביטול לייק",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/{{vacationId}}/like"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ניהול ודוחות",
+      "item": [
+        {
+          "name": "הוספת חופשת בדיקה",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "destination",
+                  "value": "חופשת בדיקה",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "בקשת בדיקה מ-Postman",
+                  "type": "text"
+                },
+                {
+                  "key": "start_date",
+                  "value": "{{startDate}}",
+                  "type": "text"
+                },
+                {
+                  "key": "end_date",
+                  "value": "{{endDate}}",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "1500",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "description": "מלא תאריכים עתידיים בפורמט YYYY-MM-DD, בחר קובץ JPG ושמור את id שהתקבל ב-testVacationId."
+          }
+        },
+        {
+          "name": "פרטי חופשת בדיקה",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/{{testVacationId}}"
+          }
+        },
+        {
+          "name": "עריכה עם שמירת התמונה הקיימת",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/{{testVacationId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "destination",
+                  "value": "חופשת בדיקה",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "בקשת בדיקה מ-Postman",
+                  "type": "text"
+                },
+                {
+                  "key": "start_date",
+                  "value": "{{startDate}}",
+                  "type": "text"
+                },
+                {
+                  "key": "end_date",
+                  "value": "{{endDate}}",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "1500",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "עריכה עם החלפת תמונה",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/{{testVacationId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "destination",
+                  "value": "חופשת בדיקה",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "בקשת בדיקה מ-Postman",
+                  "type": "text"
+                },
+                {
+                  "key": "start_date",
+                  "value": "{{startDate}}",
+                  "type": "text"
+                },
+                {
+                  "key": "end_date",
+                  "value": "{{endDate}}",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "1500",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "description": "בחר קובץ JPG חלופי."
+          }
+        },
+        {
+          "name": "דוח לייקים",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/report"
+          }
+        },
+        {
+          "name": "מחיקת חופשת בדיקה",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/vacations/{{testVacationId}}",
+            "description": "פעולה זו מוחקת את חופשת הבדיקה. ודא שהמזהה שייך לחופשה שיצרת."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gemini ו-MCP",
+      "item": [
+        {
+          "name": "המלצת טיול לירושלים",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/trips/recommendation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"ירושלים\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "כמה חופשות פעילות היום?",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/trips/ask",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"כמה חופשות פעילות היום?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "מה המחיר הממוצע של כל החופשות?",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/trips/ask",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"מה המחיר הממוצע של כל החופשות?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "אילו חופשות עתידיות יש באירופה?",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/trips/ask",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"אילו חופשות עתידיות יש באירופה?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
